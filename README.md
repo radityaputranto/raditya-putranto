@@ -35,6 +35,8 @@ git clone https://github.com/radityaputranto/raditya-putranto.git
 cd raditya-putranto
 ```
 
+Use Node.js 24.x (as specified in `package.json`).
+
 ### 2. Install dependencies
 ```bash
 npm install
@@ -46,7 +48,11 @@ Copy the `.env.example` file to `.env` and fill in your credentials:
 cp .env.example .env
 ```
 
-Required variables:
+Supabase is optional for a local preview. With missing, placeholder, or invalid credentials, database features are disabled; notes/freebies remain empty and database contact submissions are unavailable. Set both Supabase variables and restart the dev server to enable them.
+
+Do not use `https://<project-ref>.supabase.co` literally: replace it with the real project URL from your Supabase dashboard. The angle brackets make that placeholder an invalid URL.
+
+Environment variables:
 
 | Variable | Description |
 |---|---|
@@ -64,6 +70,17 @@ npm run dev
 The application will be running at `http://localhost:3000`
 
 ---
+
+## Vercel deployment and initial loading
+
+Use the Nuxt framework preset and `npm run build`. The homepage, About, Contact,
+Projects list and project detail pages are prerendered during the build so Vercel
+can serve their HTML from its CDN. Changes to these pages require a new deployment.
+Notes, freebies and API routes remain dynamic.
+
+Initial content is visible without waiting for hydration or a fullscreen loading
+animation. Navigation still uses Nuxt's progress indicator. The avatar is preloaded,
+and icons used in source are bundled locally instead of fetched on page load.
 
 ## 📦 Scripts
 

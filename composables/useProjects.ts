@@ -4,7 +4,8 @@ import type { Project } from '~/data/projects'
 export type { Project }
 
 export function useProjects() {
-  const projects = useState<Project[]>('global-projects-state', () => projectsData)
+  // This data is already bundled; do not duplicate every article in the SSR payload.
+  const projects = shallowRef<Project[]>(projectsData)
   const loading = ref(false)
 
   const fetchProjects = async () => {

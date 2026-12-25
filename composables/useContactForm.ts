@@ -16,7 +16,8 @@ export function useContactForm() {
     success.value = false
 
     try {
-      const client = useSupabaseClient()
+      const client = usePortfolioDatabase()
+      if (!client) throw new Error('Database belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_KEY di .env.')
       const { error: submitError } = await client
         .from('contact_messages')
         .insert({ ...form })

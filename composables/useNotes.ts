@@ -20,7 +20,8 @@ export function useNotes() {
   const fetchNotes = async () => {
     loading.value = true
     try {
-      const client = useSupabaseClient()
+      const client = usePortfolioDatabase()
+      if (!client) return
       const { data, error } = await client
         .from('notes')
         .select('*')
@@ -38,7 +39,8 @@ export function useNotes() {
 
   const fetchBySlug = async (slug: string): Promise<Note | undefined> => {
     try {
-      const client = useSupabaseClient()
+      const client = usePortfolioDatabase()
+      if (!client) return
       const { data, error } = await client
         .from('notes')
         .select('*')
@@ -55,10 +57,12 @@ export function useNotes() {
 
   const trackView = async (note: Note) => {
     // Optimistically update the UI
+    if (!usePortfolioDatabase()) return
     note.views++
 
     try {
-      const client = useSupabaseClient()
+      const client = usePortfolioDatabase()
+      if (!client) return
       const { error } = await client.rpc('increment_note_view', {
         note_id: note.id
       })

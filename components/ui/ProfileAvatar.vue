@@ -31,7 +31,7 @@
 
     <!-- Avatar -->
     <div class="w-full h-full rounded-full bg-[#E5E5EA] border-[8px] md:border-[12px] border-white shadow-[0_8px_30px_rgba(0,0,0,0.08)] overflow-hidden relative z-10 pointer-events-none">
-      <NuxtImg alt="Raditya Putranto Avatar" class="w-full h-full object-cover" src="/profile.png" />
+      <NuxtImg alt="Raditya Putranto Avatar" class="w-full h-full object-cover" src="/profile.png" width="320" height="320" sizes="260px md:320px" loading="eager" fetchpriority="high" preload />
     </div>
   </div>
 </template>

@@ -16,7 +16,8 @@ export function useFreebies() {
   const fetchFreebies = async () => {
     loading.value = true
     try {
-      const client = useSupabaseClient()
+      const client = usePortfolioDatabase()
+      if (!client) return
       const { data, error } = await client
         .from('freebies')
         .select('*')
@@ -33,10 +34,12 @@ export function useFreebies() {
 
   const trackClick = async (freebie: Freebie) => {
     // Optimistically update the UI
+    if (!usePortfolioDatabase()) return
     freebie.clicks++
     
     try {
-      const client = useSupabaseClient()
+      const client = usePortfolioDatabase()
+      if (!client) return
       // Call the RPC function we created in Supabase to securely increment
       const { error } = await client.rpc('increment_freebie_click', {
         freebie_id: freebie.id
