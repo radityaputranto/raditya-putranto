@@ -8,10 +8,6 @@
         <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white flex items-center justify-center">
           <img alt="Raditya Putranto" class="w-full h-full object-cover" src="/profile.jpg">
         </div>
-        <div class="absolute bottom-4 right-4 bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm px-4 py-1.5 rounded-full shadow-lg flex items-center gap-2 border border-white">
-          <span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
-          Available
-        </div>
       </div>
       <div class="flex-1 text-center md:text-left z-10">
         <div class="font-label-md text-secondary tracking-widest uppercase mb-4">

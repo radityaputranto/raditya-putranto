@@ -98,14 +98,15 @@ const { vReveal } = useScrollReveal()
 const route = useRoute()
 const { fetchBySlug } = useProjects()
 
-const { data: project, pending } = useLazyAsyncData(
+// Resolve the local project before the page transition starts.
+const { data: project, pending } = await useAsyncData(
   `project-${route.params.slug}`,
   () => fetchBySlug(route.params.slug as string)
 )
 
-useHead({
+useHead(() => ({
   title: project.value?.title ? `${project.value.title} - Raditya Putranto` : 'Project Not Found',
-})
+}))
 
 // Removed simple markdown parser since content is now raw HTML
 </script>

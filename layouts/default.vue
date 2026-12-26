@@ -8,7 +8,7 @@
     </div>
 
     <!-- Navigation -->
-    <LayoutAppHeader @toggle-drawer="isDrawerOpen = true" />
+    <LayoutAppHeader :drawer-open="isDrawerOpen" @toggle-drawer="isDrawerOpen = true" />
     <LayoutMobileDrawer :open="isDrawerOpen" @close="isDrawerOpen = false" />
 
     <!-- Main Content -->

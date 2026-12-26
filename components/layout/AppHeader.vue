@@ -23,7 +23,11 @@
 
       <!-- Hamburger (Mobile) -->
       <button
-        class="md:hidden flex flex-col gap-1.5 p-2 group"
+        class="md:hidden flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-lg group focus-visible:outline-2 focus-visible:outline-secondary"
+        type="button"
+        aria-controls="mobile-drawer"
+        aria-haspopup="dialog"
+        :aria-expanded="drawerOpen"
         @click="$emit('toggle-drawer')"
         aria-label="Open menu"
       >
@@ -36,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+defineProps<{ drawerOpen: boolean }>()
 defineEmits<{
   'toggle-drawer': []
 }>()

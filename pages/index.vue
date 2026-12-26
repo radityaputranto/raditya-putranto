@@ -2,11 +2,7 @@
   <main class="max-w-container-max mx-auto px-margin-x pt-[160px] pb-32 flex flex-col gap-[120px]">
     <!-- Hero Section -->
     <section class="flex flex-col md:flex-row items-center gap-16 relative">
-      <div class="flex-1 space-y-8 z-10" v-reveal>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border-tertiary-fixed/40 bg-surface-container-lowest/40 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
-          <span class="w-2 h-2 rounded-full bg-tertiary-fixed shadow-[0_0_8px_rgba(98,250,227,0.8)] animate-pulse"></span>
-          Available for work
-        </div>
+      <div class="flex-1 min-w-0 space-y-8 z-10" v-reveal>
         <h1 class="font-display text-display text-primary leading-tight max-w-[800px]">
           I'm Raditya Putranto
         </h1>
@@ -24,7 +20,7 @@
           </NuxtLink>
         </div>
       </div>
-      <div class="flex-1 w-full flex justify-center md:justify-end relative mt-12 md:mt-24" v-reveal="{ delay: 200 }">
+      <div class="flex-1 min-w-0 w-full md:w-auto flex justify-center relative mt-12 md:mt-0" v-reveal="{ delay: 200 }">
         <UiProfileAvatar />
       </div>
     </section>

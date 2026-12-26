@@ -4,8 +4,6 @@
       <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <!-- Text Content -->
         <div v-reveal>
-          <UiStatusBadge class="mb-6" />
-
           <div class="mb-6">
             <p class="text-body-lg text-on-surface-variant mb-2">
               <span ref="greetingEl" class="typing-cursor">{{ currentGreeting }}</span>
