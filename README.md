@@ -22,7 +22,7 @@ A personal portfolio website built with **Nuxt 3**, **Tailwind CSS**, and **Supa
 | Table | Description |
 |---|---|
 | `notes` | Articles/notes (slug, title, content, tags, reading time, published status, views counter) |
-| `contact_messages` | Messages submitted from the contact form (name, email, subject, message, read status) |
+| `contact_messages` | Legacy data only. New messages go to [Google Sheets](docs/contact.md). |
 | `freebies` | Free digital assets/tools (title, description, category, download URL, click counter) |
 
 ---
@@ -48,7 +48,7 @@ Copy the `.env.example` file to `.env` and fill in your credentials:
 cp .env.example .env
 ```
 
-Supabase is optional for a local preview. With missing, placeholder, or invalid credentials, database features are disabled; notes/freebies remain empty and database contact submissions are unavailable. Set both Supabase variables and restart the dev server to enable them.
+Supabase is optional for a local preview. With missing, placeholder, or invalid credentials, database features are disabled; notes/freebies remain empty. Set both Supabase variables and restart the dev server to enable them.
 
 Do not use `https://<project-ref>.supabase.co` literally: replace it with the real project URL from your Supabase dashboard. The angle brackets make that placeholder an invalid URL.
 
@@ -58,9 +58,9 @@ Environment variables:
 |---|---|
 | `SUPABASE_URL` | The Supabase project URL (Settings > API) |
 | `SUPABASE_KEY` | The Supabase anon public key (Settings > API) |
-| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | Google Cloud service account email (optional) |
-| `GOOGLE_PRIVATE_KEY` | Google Cloud service account private key (optional) |
-| `GOOGLE_SPREADSHEET_ID` | Google Spreadsheet ID for syncing contact messages (optional) |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | Google Cloud service account email (required for contact form) |
+| `GOOGLE_PRIVATE_KEY` | Google Cloud service account private key (required for contact form) |
+| `GOOGLE_SPREADSHEET_ID` | Google Spreadsheet ID for contact messages (required for contact form) |
 
 ### 4. Run the development server
 ```bash

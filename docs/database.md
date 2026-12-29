@@ -10,7 +10,7 @@ This project uses **Supabase** (PostgreSQL) as the backend database for dynamic 
 |---|---|---|
 | `notes` | Blog/notes posts written by the author | ✅ Enabled |
 | `freebies` | Free resource links shared by the author | ✅ Enabled |
-| `contact_messages` | Incoming messages from the contact form | ✅ Enabled |
+| `contact_messages` | Legacy contact messages | ✅ Enabled |
 
 ---
 
@@ -59,7 +59,7 @@ Stores free resources (templates, presets, tools) shared by the author.
 
 ### `contact_messages`
 
-Stores form submissions from the Contact page.
+Legacy table. The Contact page now uses [Google Sheets](contact.md) only.
 
 | Column | Type | Nullable | Default | Notes |
 |---|---|---|---|---|

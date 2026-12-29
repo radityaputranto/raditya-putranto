@@ -11,24 +11,24 @@ export function useContactForm() {
   const error = ref('')
 
   const submitForm = async () => {
+    if (loading.value) return
     loading.value = true
     error.value = ''
     success.value = false
 
     try {
-      const client = usePortfolioDatabase()
-      if (!client) throw new Error('Database belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_KEY di .env.')
-      const { error: submitError } = await client
-        .from('contact_messages')
-        .insert({ ...form })
-
-      if (submitError) throw submitError
+      const result = await $fetch<{ success: boolean }>('/api/contact', {
+        method: 'POST',
+        body: { ...form },
+      })
+      if (!result?.success) throw new Error('Submission failed')
 
       success.value = true
       resetForm()
     } catch (e: any) {
-      console.error('Error submitting form:', e)
-      error.value = e?.message || 'Something went wrong. Please try again.'
+      error.value = e?.statusCode === 429
+        ? 'Too many messages. Please try again in 15 minutes.'
+        : 'Could not send your message. Please try again later.'
     } finally {
       loading.value = false
     }
